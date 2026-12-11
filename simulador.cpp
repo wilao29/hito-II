@@ -35,13 +35,13 @@ datosVehiculo simuladorDeDatos (const datosVehiculo& datosActuales){
 datosVehiculo datosNuevos = datosActuales;
 
 //velocidad
-datosNuevos.velocidad += generarNumeros (-5, 15);
+datosNuevos.velocidad += generarNumeros (-15, 15);
 
 if(datosNuevos.velocidad < 0.0){
     datosNuevos.velocidad = 0.0;
-}else if (datosNuevos.velocidad > 180.0){
+}else if (datosNuevos.velocidad > 220.0){
 
-    datosNuevos.velocidad = 180.0;
+    datosNuevos.velocidad = 220.0;
 };
 
 //rpm
@@ -68,6 +68,15 @@ datosNuevos.voltaje = 14.1 + generarNumeros(-0.2,0.2);
 //presion de aceite
 datosNuevos.presionDeAceite = 1.5 + datosNuevos.rpm / 2000.0 - datosNuevos.temperatura / 100 + generarNumeros(-0.15,0.15);
 
+//falla provocada
+
+/*int probabilidadFalla = generarNumeros(1, 100);
+
+if (probabilidadFalla <= 5)
+{
+    datosNuevos.voltaje = 9.0;
+}
+*/
 return datosNuevos;
 
 }

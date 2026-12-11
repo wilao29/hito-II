@@ -4,6 +4,8 @@
 #include <sstream>
 #include <iomanip>
 #include <cstdlib>
+#include <chrono>
+#include <thread>
 
 
 std::string marcarDouble(double valor, int decimal)
@@ -30,6 +32,7 @@ void mostrarDashboard(
 )
 {
     limpiarPantalla();
+    std::cout << "ESTOY EJECUTANDO EL DASHBOARD NUEVO" << std::endl;
 
     std::cout << "====================================\n";
     std::cout << "             ECU GATEWAY\n";
@@ -62,10 +65,14 @@ void mostrarDashboard(
 
    
     std::cout << "CICLO: "
-              << ciclo << " / 6\n";
+              << ciclo << " / 20\n";
 
-    std::cout << "Tiempo desde actualizacion: "
-              << tiempoActualizacion << " segundos\n";
 
-    std::cout << "====================================\n";
+        for (int i = 1; i <= tiempoActualizacion; i++)
+        {
+            std::cout << "\rTiempo de actualizacion: "
+                      << i << " segundos." << std::flush;
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+        }
+    
 }

@@ -31,7 +31,7 @@ int main()
 
     int ciclo = 0;
 
-while (ciclo < 6)
+while (ciclo < 20)
 {
     ciclo++;
 
@@ -39,16 +39,21 @@ while (ciclo < 6)
 
     estadoActual = validacionEstados(datosNuevos);
 
+        /*prueba de degraded datosNuevos.velocidad = 190.0;*/
+    
     datosActuales = datosNuevos;
 
-    mostrarDashboard(datosActuales, estadoActual, ciclo, 7);
+    mostrarDashboard(datosActuales, estadoActual, ciclo, 3);
 
-    if (estadoActual == estados::SAFE_STATE)
-    {
-        break;
+    if (estadoActual == estados::SAFE_STATE){
+    estadoActual = gestionarEstado(estadoActual);
+
+    std::cout << "\nEstado del sistema: "
+              << estadoTexto(estadoActual) << std::endl;
+              break;
     }
 
-    std::this_thread::sleep_for(std::chrono::seconds(7));
+    
 }
 
     return 0;
