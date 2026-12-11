@@ -1,4 +1,6 @@
-struct DatosVehiculo
+#pragma once
+
+struct datosVehiculo
 {
 double velocidad;
 int rpm;
